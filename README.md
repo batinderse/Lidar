@@ -1,20 +1,28 @@
-# Lidar Verisi ve Geometri Denemesi
+# Lidar Verisi İşleme ve Geometri Analizi
 
-C ile yazılmış bu örnek program, LIDAR tarama verilerini okuyup işleyerek ölçüm noktaları ve doğru kesişimleri üzerinde hesaplamalar yapar. Depoda örnek tarama verileri (`.dat` dosyaları ve `temp.toml`) bulunur.
+![C](https://img.shields.io/badge/Language-C11-A8B9CC?style=flat&logo=c&logoColor=black)
+![libcurl](https://img.shields.io/badge/Network-libcurl-073551?style=flat)
+
+C11 ile geliştirilmiş; uzak sunucudan LIDAR tarama verilerini (`.toml`) indirip ayrıştıran, kutupsal ölçümleri kartezyen koordinatlara dönüştüren ve doğru parçaları ile kesişim noktalarını hesaplayan geometri analizi programı.
+
+## Özellikler
+
+- **Otomatik Veri İndirme:** `libcurl` kullanarak güncel LIDAR tarama dosyasını `temp.toml` olarak indirir.
+- **Ölçüm Ayrıştırma:** Açı, mesafe ve `ranges` dizilerini okuyarak geçerli tarama noktalarını (`noktalar.dat`, `kalannoktalar.dat`) üretir.
+- **Doğru ve Kesişim Analizi:** Tespit edilen doğruları (`dogru0.dat` – `dogru4.dat`) ve doğrular arası kesişim verilerini (`dogru*_ile_dogru*_kesisimi.dat`) ayrı `.dat` dosyalarına kaydeder.
+- **Örnek Çıktılar:** Depoda örnek tarama ve kesişim veri dosyaları hazır olarak yer alır.
 
 ## Gereksinimler
 
-- C derleyicisi (ör. GCC)
-- libcurl geliştirme kitaplığı
-- Matematik kitaplığı
+- C11 destekli derleyici (ör. `gcc`)
+- `libcurl` geliştirme kitaplığı (`-lcurl`)
+- Standart matematik kitaplığı (`-lm`)
 
-## Derleme ve çalıştırma
-
-libcurl sistemde kurulu ve derleyici tarafından bulunabilir olmalıdır:
+## Derleme ve Çalıştırma
 
 ```bash
 gcc -std=c11 main.c -o lidar -lcurl -lm
 ./lidar
 ```
 
-Program çalışırken LIDAR girdisini `temp.toml` dosyasına indirir ve ardından dosyadaki açı, mesafe ve `ranges` değerlerini işler. Kodda kullanılan girdi indirme adresi `main.c` içinde tanımlıdır; ağ erişimi gerekir. Başarılı çalıştırmanın ardından terminal çıktısını ve oluşturulan `.dat` dosyalarını inceleyebilirsiniz.
+> **Not:** Program çalıştırıldığında `main.c` içinde tanımlı adresten `temp.toml` dosyasını indirmek için ağ erişimi gerektirir.
